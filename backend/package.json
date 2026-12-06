@@ -1,0 +1,24 @@
+{
+  "name": "student-management-api",
+  "version": "1.0.0",
+  "description": "A Student Management REST API built with Express and MySQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check config/db.js && node --check controllers/studentController.js && node --check routes/studentRoutes.js"
+  },
+  "keywords": [
+    "student",
+    "management",
+    "rest-api",
+    "express",
+    "mysql"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0"
+  }
+}

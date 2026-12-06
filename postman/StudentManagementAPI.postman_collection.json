@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "4c3a1a39-08fd-4c33-9aa9-01ef125ee215",
+    "name": "Student Management API",
+    "description": "CRUD and search requests for the Student Management API. Set the collection's baseUrl and studentId variables before testing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Kumar\",\n  \"register_number\": \"STU2026001\",\n  \"email\": \"asha.kumar@example.com\",\n  \"phone\": \"+1-555-0101\",\n  \"department\": \"Computer Science\",\n  \"year\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        },
+        "description": "Creates a student. Use a new email and register_number each time."
+      },
+      "response": [
+        {
+          "name": "Created (201)",
+          "originalRequest": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/students"
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Student registered successfully.\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Asha Kumar\",\n    \"register_number\": \"STU2026001\",\n    \"email\": \"asha.kumar@example.com\",\n    \"phone\": \"+1-555-0101\",\n    \"department\": \"Computer Science\",\n    \"year\": 2,\n    \"created_at\": \"2026-01-15T10:00:00.000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get all students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success (200)",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Asha Kumar\",\n      \"register_number\": \"STU2026001\",\n      \"email\": \"asha.kumar@example.com\",\n      \"phone\": \"+1-555-0101\",\n      \"department\": \"Computer Science\",\n      \"year\": 2,\n      \"created_at\": \"2026-01-15T10:00:00.000Z\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Found (200)",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Asha Kumar\",\n    \"register_number\": \"STU2026001\",\n    \"email\": \"asha.kumar@example.com\",\n    \"phone\": \"+1-555-0101\",\n    \"department\": \"Computer Science\",\n    \"year\": 2,\n    \"created_at\": \"2026-01-15T10:00:00.000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"department\": \"Information Technology\",\n  \"year\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        },
+        "description": "Updates any provided fields; other fields are left unchanged."
+      },
+      "response": [
+        {
+          "name": "Updated (200)",
+          "originalRequest": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Student updated successfully.\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Asha Kumar\",\n    \"register_number\": \"STU2026001\",\n    \"email\": \"asha.kumar@example.com\",\n    \"phone\": \"+1-555-0101\",\n    \"department\": \"Information Technology\",\n    \"year\": 3,\n    \"created_at\": \"2026-01-15T10:00:00.000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Deleted (200)",
+          "originalRequest": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Student deleted successfully.\",\n  \"data\": {\n    \"id\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/search?name=Asha",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "Asha"
+            }
+          ]
+        },
+        "description": "Search with one or more of name, email, register_number, and department. When multiple filters are supplied, all must match."
+      },
+      "response": [
+        {
+          "name": "Matches (200)",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/search?name=Asha"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Asha Kumar\",\n      \"register_number\": \"STU2026001\",\n      \"email\": \"asha.kumar@example.com\",\n      \"phone\": \"+1-555-0101\",\n      \"department\": \"Computer Science\",\n      \"year\": 2,\n      \"created_at\": \"2026-01-15T10:00:00.000Z\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}
